@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123430-4374-hardin-a229589-one-defect-three-colour-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\ge 1$, colour the cells $(i,j)$ of a $4\\times n$ array with values in $\\{0,1,2\\}$, using rows $0\\le i<4$ and columns $0\\le j<n$. Join $(i,j)$ to $(i,j+1)$ for $0\\le i<4$ and $0\\le j<n-1$, and join $(i,j+1)$ to $(i+1,j)$ for $0\\le i<3$ and $0\\le j<n-1$. A bond is defective if the two cells have the same colour.\n\nScan each row from left to right, starting at the top row. At every cell of colour $c$, require that every colour smaller than $c$ has already appeared. Let $a(n)$ count the arrays satisfying this rule and having exactly one defective bond.\n\nProve that for every integer $n\\ge 13$,\n$$\na(n)=18a(n-1)-111a(n-2)+282a(n-3)-333a(n-4)+180a(n-5)-36a(n-6).\n$$",
+          "title": "Hardin’s OEIS A229589 recurrence for one-defect three-colour strips",
+          "value": "The recurrence determines the counts for all lengths $n\\ge 13$ from $a(7),\\ldots,a(12)$."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 1$，用 $\\{0,1,2\\}$ 给一个 $4\\times n$ 数组的格子 $(i,j)$ 染色，行号和列号分别满足 $0\\le i<4$ 与 $0\\le j<n$。当 $0\\le i<4$ 且 $0\\le j<n-1$ 时，连接 $(i,j)$ 与 $(i,j+1)$。当 $0\\le i<3$ 且 $0\\le j<n-1$ 时，连接 $(i,j+1)$ 与 $(i+1,j)$。连接同色格子的边称为缺陷边。\n\n从第一行开始，逐行从左到右扫描。每次遇到颜色 $c$ 时，每种小于 $c$ 的颜色都须已经出现过。令 $a(n)$ 为满足此规则且恰有一条缺陷边的数组个数。\n\n证明对每个整数 $n\\ge 13$，都有\n$$\na(n)=18a(n-1)-111a(n-2)+282a(n-3)-333a(n-4)+180a(n-5)-36a(n-6).\n$$",
+          "title": "Hardin 的 OEIS A229589 递推猜想：条带上的单缺陷三染色",
+          "value": "递推式由 $a(7),\\ldots,a(12)$ 确定所有长度 $n\\ge 13$ 的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229589, FORMULA, the line beginning “Empirical: a(n) = 18*a(n-1)” and ending “for n > 12.” The entry title defines the count, and OFFSET gives the first index as 1.",
+        "path": "README.md",
+        "prior_credit": "The recurrence is given as an empirical formula in R. H. Hardin’s OEIS entry. The cited TrureTuring theorem proves it for every index from 13 onward using the literal row-major count and integer arithmetic.",
+        "revision": "b579f97be320599b1b08f89b749ed7fab2fe45de",
+        "sha256": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8"
+      },
+      "state": "preparing",
+      "target_digest": "a2e78c0a2bbcc203ba12fff6436afd42a0b70f800bda2d303a9492bc704519cd"
+    }
+  }
 }
