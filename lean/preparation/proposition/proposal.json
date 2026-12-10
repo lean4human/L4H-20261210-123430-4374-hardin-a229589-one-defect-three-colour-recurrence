@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 1$, colour the cells $(i,j)$ of a $4\\times n$ array with values in $\\{0,1,2\\}$, using rows $0\\le i<4$ and columns $0\\le j<n$.",
+      "id": "array-domain",
+      "lean_fragment": "def hardin229589Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @hardin229589Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229589Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join $(i,j)$ to $(i,j+1)$ for $0\\le i<4$ and $0\\le j<n-1$, and join $(i,j+1)$ to $(i+1,j)$ for $0\\le i<3$ and $0\\le j<n-1$.",
+      "id": "strip-bonds",
+      "lean_fragment": "/-- No bonds join cells of a single column. -/\ndef hardin229589Within : Finset (Fin 4 × Fin 4) := ∅\n\n/-- The row indices of the seven bonds from one column to the next. -/\ndef hardin229589Between : Finset (Fin 4 × Fin 4) :=\n  {(0, 0), (1, 1), (2, 2), (3, 3), (1, 0), (2, 1), (3, 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Scan each row from left to right, starting at the top row. At every cell of colour $c$, require that every colour smaller than $c$ has already appeared.",
+      "id": "row-major-introduction",
+      "lean_fragment": "/-- Every smaller colour has already occurred in the chosen order. -/\ndef hardin229589Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The literal count, using the row-major order of rank i*n+j. -/\ndef hardin229589Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @hardin229589Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229589Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    hardin229589Defects hardin229589Within hardin229589Between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@hardin229589Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the arrays satisfying this rule and having exactly one defective bond.",
+      "id": "exact-defect-count",
+      "lean_fragment": "  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    hardin229589Defects hardin229589Within hardin229589Between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@hardin229589Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 13$,\n$$\na(n)=18a(n-1)-111a(n-2)+282a(n-3)-333a(n-4)+180a(n-5)-36a(n-6).\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229589Count (t + 13) : ℤ) =\n      18 * hardin229589Count (t + 12) - 111 * hardin229589Count (t + 11) +\n      282 * hardin229589Count (t + 10) - 333 * hardin229589Count (t + 9) +\n      180 * hardin229589Count (t + 8) - 36 * hardin229589Count (t + 7)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b579f97be320599b1b08f89b749ed7fab2fe45de",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the literal row-major count as a finite cardinality and states the six-term integer recurrence for every permitted length.",
+      "credit": "R. H. Hardin is credited for the OEIS entry and its empirical formula. The full formal proof is credited to the TrureTuring contributors.",
+      "motivation": "The empirical recurrence would determine every count for lengths at least thirteen from the six values at lengths seven through twelve.",
+      "statement": "For each $n\\ge 1$, colour the cells $(i,j)$ of a $4\\times n$ array with values in $\\{0,1,2\\}$, using rows $0\\le i<4$ and columns $0\\le j<n$. Join $(i,j)$ to $(i,j+1)$ for $0\\le i<4$ and $0\\le j<n-1$, and join $(i,j+1)$ to $(i+1,j)$ for $0\\le i<3$ and $0\\le j<n-1$. A bond is defective if the two cells have the same colour.\n\nScan each row from left to right, starting at the top row. At every cell of colour $c$, require that every colour smaller than $c$ has already appeared. Let $a(n)$ count the arrays satisfying this rule and having exactly one defective bond.\n\nProve that for every integer $n\\ge 13$,\n$$\na(n)=18a(n-1)-111a(n-2)+282a(n-3)-333a(n-4)+180a(n-5)-36a(n-6).\n$$",
+      "title": "Hardin’s OEIS A229589 recurrence for one-defect three-colour strips"
+    },
+    "zh": {
+      "contribution": "冻结命题以有限集合的基数定义按行优先规范化的计数，并对全部适用长度陈述六项整数递推。",
+      "credit": "OEIS 条目及经验公式归功于 R. H. Hardin。适用于全部所述下标的形式化证明归功于 TrureTuring 团队。",
+      "motivation": "该经验递推若成立，长度七至十二的六个计数便确定所有长度至少十三的计数。",
+      "statement": "对每个 $n\\ge 1$，用 $\\{0,1,2\\}$ 给一个 $4\\times n$ 数组的格子 $(i,j)$ 染色，行号和列号分别满足 $0\\le i<4$ 与 $0\\le j<n$。当 $0\\le i<4$ 且 $0\\le j<n-1$ 时，连接 $(i,j)$ 与 $(i,j+1)$。当 $0\\le i<3$ 且 $0\\le j<n-1$ 时，连接 $(i,j+1)$ 与 $(i+1,j)$。连接同色格子的边称为缺陷边。\n\n从第一行开始，逐行从左到右扫描。每次遇到颜色 $c$ 时，每种小于 $c$ 的颜色都须已经出现过。令 $a(n)$ 为满足此规则且恰有一条缺陷边的数组个数。\n\n证明对每个整数 $n\\ge 13$，都有\n$$\na(n)=18a(n-1)-111a(n-2)+282a(n-3)-333a(n-4)+180a(n-5)-36a(n-6).\n$$",
+      "title": "Hardin 的 OEIS A229589 递推猜想：条带上的单缺陷三染色"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123430-4374-hardin-a229589-one-defect-three-colour-recurrence",
+  "review_scope": {
+    "boundary_cases": "Length one has zero bonds, matching the offset term. The first recurrence at thirteen uses lengths twelve through seven.",
+    "correspondence": {
+      "conclusion": "For each t in the natural numbers, wishpool_target_prop asserts the integer recurrence at t+13 with the six displayed lags and coefficients.",
+      "correspondence": "For each n ≥ 13 the unique t = n−13 gives the same equality, since every t+13−j with 1 ≤ j ≤ 6 agrees with its displayed natural-number index.",
+      "definitions": "The finite function space gives the rectangular arrays. Its two filters require exactly one monochromatic bond and enforce the row-major colour introduction rule.",
+      "hypotheses": "The graph has four rows, adjacent-column horizontal and antidiagonal bonds, three available colours, and exact defect budget one. The recurrence starts at thirteen.",
+      "reviewer": "site-review-M265F9pwDZrgQhtmQUFjxVhVXBfJz_7bInqT9mk5sZM",
+      "scope": "The target covers Hardin's A229589 formula as registered in issue #30838. The cited TrureTuring result proves that exact range and count.",
+      "source_statement": "The OEIS NAME and OFFSET give the array count and its first index. The FORMULA field states the empirical six-term equality for n > 12."
+    },
+    "dependencies": "The frozen target defines its array, bond and normalization predicates using Mathlib. The proposed citation uses the pinned TrureTuring module and its result.",
+    "domains": "The grid is Fin 4 × Fin n, the colour set is Fin 3, and its natural cardinality is coerced to ℤ in the recurrence.",
+    "nonvacuity": "The recurrence includes the index thirteen and infinitely many later indices. The source data show positive counts at lengths two and thirteen.",
+    "preparer": "site-publication-b579f97be320599b1b08f89b749ed7fab2fe45de",
+    "reviewer": "site-review-M265F9pwDZrgQhtmQUFjxVhVXBfJz_7bInqT9mk5sZM",
+    "source_sha256": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8",
+    "target_digest": "a2e78c0a2bbcc203ba12fff6436afd42a0b70f800bda2d303a9492bc704519cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229589, FORMULA, the line beginning “Empirical: a(n) = 18*a(n-1)” and ending “for n > 12.” The entry title defines the count, and OFFSET gives the first index as 1.",
+    "path": "README.md",
+    "prior_credit": "The recurrence is given as an empirical formula in R. H. Hardin’s OEIS entry. The cited TrureTuring theorem proves it for every index from 13 onward using the literal row-major count and integer arithmetic.",
+    "revision": "b579f97be320599b1b08f89b749ed7fab2fe45de",
+    "sha256": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8"
+  },
+  "source_digest": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8",
+  "sources": {
+    "README.md": {
+      "sha256": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin229589Row (q k : ℕ) := Fin k → Fin q\n\ndef hardin229589BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin229589Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef hardin229589TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229589Row q k → List (Hardin229589Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardin229589BondDefects V r t + hardin229589BondDefects H t t +\n      hardin229589TailDefects H V t ts\n\ndef hardin229589Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229589Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardin229589BondDefects H r r + hardin229589TailDefects H V r rs\n\n/-- No bonds join cells of a single column. -/\ndef hardin229589Within : Finset (Fin 4 × Fin 4) := ∅\n\n/-- The row indices of the seven bonds from one column to the next. -/\ndef hardin229589Between : Finset (Fin 4 × Fin 4) :=\n  {(0, 0), (1, 1), (2, 2), (3, 3), (1, 0), (2, 1), (3, 2)}\n\n/-- Every smaller colour has already occurred in the chosen order. -/\ndef hardin229589Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The literal count, using the row-major order of rank i*n+j. -/\ndef hardin229589Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @hardin229589Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229589Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    hardin229589Defects hardin229589Within hardin229589Between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@hardin229589Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The empirical recurrence in OEIS A229589. The index is t+13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229589Count (t + 13) : ℤ) =\n      18 * hardin229589Count (t + 12) - 111 * hardin229589Count (t + 11) +\n      282 * hardin229589Count (t + 10) - 333 * hardin229589Count (t + 9) +\n      180 * hardin229589Count (t + 8) - 36 * hardin229589Count (t + 7)\n",
+    "state": "preparing",
+    "target_digest": "a2e78c0a2bbcc203ba12fff6436afd42a0b70f800bda2d303a9492bc704519cd"
+  },
+  "target_id": "proposition"
+}
