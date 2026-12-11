@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 there are four cells in one column and no bonds. Lean also defines the count at length zero, which never enters this recurrence.",
+      "clause": "array-domain",
+      "conclusion": "hardin229589Count takes the cardinality after imposing the two array conditions on the full finite function space.",
+      "definitions": "A function Fin 4 × Fin n → Fin 3 assigns one of 0, 1, and 2 to every pair of a zero-based row and a zero-based column. Finset.univ enumerates each such function once.",
+      "dependencies": "The input domain is realized by Fin and the finite-function enumeration from Mathlib. The statement uses both filters shown in the frozen file.",
+      "hypotheses": "Four is the number of rows, while n is the number of columns. The positive starting index comes from the OEIS OFFSET field.",
+      "nonvacuity": "For every positive n the full function space has, for instance, the constant-zero assignment. The OEIS table reports 224 accepted arrays at n = 2.",
+      "quantifiers": "The counting definition is given for every positive integer length. The Lean function accepts all natural lengths, and the recurrence only uses lengths of at least seven.",
+      "scope_and_credit": "Hardin's OEIS NAME and OFFSET specify this array family and index convention. The target is the four-row member of the family referenced at A229586.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated column contributes zero bonds. In a longer strip, the last column is only the second endpoint column in its final adjacent pair.",
+      "clause": "strip-bonds",
+      "conclusion": "hardin229589Between contains exactly the seven specified bonds between consecutive columns, each counted once with endpoints in the correct rows.",
+      "definitions": "Relative to the earlier and later columns, the horizontal row pairs are (i,i) and the antidiagonal row pairs are (i+1,i) for i = 0, 1, 2.",
+      "dependencies": "List.ofFn gives the columns in their index order. hardin229589TailDefects and hardin229589Defects traverse that list using the two frozen edge sets.",
+      "hypotheses": "The column list is in increasing column order. hardin229589Within is empty, and the recursive sum uses consecutive column pairs.",
+      "nonvacuity": "For n ≥ 2, the first adjacent column pair already has all seven specified bonds, with the row bounds allowing four horizontal and three antidiagonal choices.",
+      "quantifiers": "For each adjacent column pair, there are four horizontal bonds, one per row, and three antidiagonal bonds, one per successive row pair.",
+      "scope_and_credit": "Hardin's OEIS NAME specifies horizontal and antidiagonal connections. The fixed archive spells out their coordinates and the absence of periodic boundary bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a nonempty array must have colour zero, since there is no earlier cell that could witness any smaller colour.",
+      "clause": "row-major-introduction",
+      "conclusion": "The second filter conjunct encodes the first-use rule. Every smaller colour must have occurred before the current cell, and colours may remain unused.",
+      "definitions": "The cell order pulled back from finProdFinEquiv has rank i*n+j for row i and column j. The witnesses in hardin229589Canonical use that order.",
+      "dependencies": "hardin229589Canonical, finProdFinEquiv and the pulled-back order define the filter. Column sweeping is used in the other conjunct to count bonds.",
+      "hypotheses": "Rows are scanned from the top and each row from left to right. The first-use constraint applies to the available colours 0, 1, and 2.",
+      "nonvacuity": "An all-zero assignment satisfies the ordering rule. The OEIS examples at n = 3 include assignments that introduce all three colours in the required order.",
+      "quantifiers": "For every cell and every colour strictly below its colour, some strictly earlier cell in row-major order bears that smaller colour.",
+      "scope_and_credit": "The normalization comes from the row-major 0..2 introduction clause in Hardin's NAME. The fixed TrureTuring declaration uses the same order on the original grid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the empty bond set gives defect count zero for every array, so the accepted count is zero, in agreement with the first OEIS term.",
+      "clause": "exact-defect-count",
+      "conclusion": "The cardinality counts exactly the qualifying arrays after the exact-one and canonical conditions have both been imposed.",
+      "definitions": "A bond contributes one exactly when r e.1 equals t e.2 for its two endpoints. hardin229589BondDefects counts the filtered bond set.",
+      "dependencies": "hardin229589BondDefects counts equal endpoints, the two recursive definitions total them, and the filter tests equality to one.",
+      "hypotheses": "The defect total is required to equal one and the same assignment must pass the independent row-major first-use condition.",
+      "nonvacuity": "The source gives 224 qualifying arrays at n = 2 and shows concrete row-major examples at n = 3, so the exact-one condition admits arrays.",
+      "quantifiers": "For each assignment in the full function space, the first filter conjunct tests the total number of monochromatic bonds over the whole strip.",
+      "scope_and_credit": "Hardin's phrase “exactly one mistake” refers to one monochromatic horizontal or antidiagonal bond, as made explicit in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the recurrence is for n = 13 with inputs a(12) through a(7). The target makes no equality claim about smaller n.",
+      "clause": "integer-recurrence",
+      "conclusion": "The target is the displayed equality with successive coefficients 18, −111, 282, −333, 180, and −36, in the proof direction.",
+      "definitions": "The natural-valued cardinalities are coerced to the integers. At index t+13 the six preceding indices are t+12, t+11, t+10, t+9, t+8, and t+7.",
+      "dependencies": "The proposition uses hardin229589Count and integer arithmetic. The fixed HardinA229589Strip.result has the same shifted conclusion for the upstream count.",
+      "hypotheses": "The only recurrence index bound is n ≥ 13. Every occurrence of the count uses the same four-row graph, available colours, and exact defect condition.",
+      "nonvacuity": "The recurrence domain contains 13 and all greater integers. The source lists a(13) as a positive count for the family specified in the statement.",
+      "quantifiers": "Every integer n greater than 12 can be written uniquely as t+13 with t a natural number. Each natural t gives one permitted index.",
+      "scope_and_credit": "The empirical formula belongs to Hardin's OEIS entry and the universal question is recorded in issue #30838. The later formal proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c63ac6b77cfd1a3cdd41db6b037f2e9f8ec2f1e7d1aa9a923e6f05e67aade14",
+  "repository": "lean4human/L4H-20261210-123430-4374-hardin-a229589-one-defect-three-colour-recurrence",
+  "reviewer_operation": "site-review-M265F9pwDZrgQhtmQUFjxVhVXBfJz_7bInqT9mk5sZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME, OFFSET and FORMULA together specify the four-row, three-colour count with horizontal and antidiagonal bonds, exactly one monochromatic bond, row-major introduction, and the empirical integer recurrence for every n > 12. The five anchored clauses cover those obligations and every coefficient and lag. The archive registers the same assertion in issue #30838 and records the later formal proof. The parent-table link is recorded at COMMENTS and CROSSREFS, and the related scope notes are tracked in the review evidence.",
+  "source_digest": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8",
+  "target_id": "proposition"
+}

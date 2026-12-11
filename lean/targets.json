@@ -24,6 +24,30 @@
           "value": "递推式由 $a(7),\\ldots,a(12)$ 确定所有长度 $n\\ge 13$ 的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one has zero bonds, matching the offset term. The first recurrence at thirteen uses lengths twelve through seven.",
+        "correspondence": {
+          "conclusion": "For each t in the natural numbers, wishpool_target_prop asserts the integer recurrence at t+13 with the six displayed lags and coefficients.",
+          "correspondence": "For each n ≥ 13 the unique t = n−13 gives the same equality, since every t+13−j with 1 ≤ j ≤ 6 agrees with its displayed natural-number index.",
+          "definitions": "The finite function space gives the rectangular arrays. Its two filters require exactly one monochromatic bond and enforce the row-major colour introduction rule.",
+          "hypotheses": "The graph has four rows, adjacent-column horizontal and antidiagonal bonds, three available colours, and exact defect budget one. The recurrence starts at thirteen.",
+          "reviewer": "site-review-M265F9pwDZrgQhtmQUFjxVhVXBfJz_7bInqT9mk5sZM",
+          "scope": "The target covers Hardin's A229589 formula as registered in issue #30838. The cited TrureTuring result proves that exact range and count.",
+          "source_statement": "The OEIS NAME and OFFSET give the array count and its first index. The FORMULA field states the empirical six-term equality for n > 12."
+        },
+        "dependencies": "The frozen target defines its array, bond and normalization predicates using Mathlib. The proposed citation uses the pinned TrureTuring module and its result.",
+        "domains": "The grid is Fin 4 × Fin n, the colour set is Fin 3, and its natural cardinality is coerced to ℤ in the recurrence.",
+        "evidence": {
+          "audit_sha256": "b6f436160badaa682b8cfb44885a3508ec5c6a0735221686efda0963d4867a78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c63ac6b77cfd1a3cdd41db6b037f2e9f8ec2f1e7d1aa9a923e6f05e67aade14"
+        },
+        "nonvacuity": "The recurrence includes the index thirteen and infinitely many later indices. The source data show positive counts at lengths two and thirteen.",
+        "preparer": "site-publication-b579f97be320599b1b08f89b749ed7fab2fe45de",
+        "reviewer": "site-review-M265F9pwDZrgQhtmQUFjxVhVXBfJz_7bInqT9mk5sZM",
+        "source_sha256": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8",
+        "target_digest": "a2e78c0a2bbcc203ba12fff6436afd42a0b70f800bda2d303a9492bc704519cd"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b579f97be320599b1b08f89b749ed7fab2fe45de",
         "sha256": "f9ff76f6ad7899314221ada329bb86ead226524c068413345b1724b75d18d7b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2e78c0a2bbcc203ba12fff6436afd42a0b70f800bda2d303a9492bc704519cd"
     }
   }
